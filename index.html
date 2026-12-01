@@ -31,7 +31,7 @@
       "./src/i18n.js": "./src/i18n.js?v=6",
       "./src/i18n-en.js": "./src/i18n-en.js?v=3",
       "./src/i18n-ru.js": "./src/i18n-ru.js?v=3",
-      "./src/i18n-frag.js": "./src/i18n-frag.js?v=9",
+      "./src/i18n-frag.js": "./src/i18n-frag.js?v=10",
       "./src/ipinfo-page.js": "./src/ipinfo-page.js?v=3.4",
       "./src/ipsuper.js": "./src/ipsuper.js?v=3.4",
       "./src/mock.js": "./src/mock.js?v=3.1",
@@ -60,12 +60,12 @@
   <header class="topbar">
     <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg><span>Egress</span><em>IP 质量检测</em></a>
     <nav aria-label="页面">
-      <a class="nav-link" href="#breakdown-card">评分明细</a><a class="nav-link" href="https://x.com/BlackSlience" target="_blank" rel="noopener noreferrer" title="广告投放与其他合作">合作 ↗</a><a class="nav-link" href="https://github.com/BlackSlience-Reaper/egress-observatory" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="nav-link" href="#breakdown-card">评分明细</a><a class="nav-link" href="https://x.com/BlackSlience" target="_blank" rel="noopener noreferrer" title="广告投放与其他合作">合作 ↗</a><a class="nav-link" href="https://github.com/LeistDev/egress-observatory-Global" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <label class="lang-switch" title="Language"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.8 2 1.8 10 0 12M8 2c-1.8 2-1.8 10 0 12"/></svg><select class="lang-select" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option></select></label>
       <button id="theme-toggle" type="button" class="theme-toggle" aria-label="切换到深色"><svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6z"/></svg><span class="theme-label">深色</span></button>
       <button id="menu-btn" type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-sheet" aria-label="菜单"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
     </nav>
-    <div id="menu-sheet" class="menu-sheet" hidden><label class="lang-switch menu-lang" title="Language"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.8 2 1.8 10 0 12M8 2c-1.8 2-1.8 10 0 12"/></svg><select class="lang-select" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option></select></label><a href="#breakdown-card">评分明细</a><a href="https://x.com/BlackSlience" target="_blank" rel="noopener noreferrer" title="广告投放与其他合作">合作 ↗</a><a href="https://github.com/BlackSlience-Reaper/egress-observatory" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <div id="menu-sheet" class="menu-sheet" hidden><label class="lang-switch menu-lang" title="Language"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.8 2 1.8 10 0 12M8 2c-1.8 2-1.8 10 0 12"/></svg><select class="lang-select" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option></select></label><a href="#breakdown-card">评分明细</a><a href="https://x.com/BlackSlience" target="_blank" rel="noopener noreferrer" title="广告投放与其他合作">合作 ↗</a><a href="https://github.com/LeistDev/egress-observatory-Global" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
   </header>
 
   <main id="main" class="wrap">
@@ -139,7 +139,7 @@
       <p id="browser-helper-store" class="small" hidden></p>
       <p class="small">离线安装（Chrome、Edge 等 Chromium 浏览器）：</p>
       <ol><li>下载并解压插件。</li><li>打开 <code>chrome://extensions</code>（Edge 为 <code>edge://extensions</code>），开启“开发者模式”。</li><li>加载解压后的 <code>browser-helper</code> 文件夹。更新时替换原文件夹并点“重新加载”。</li><li>刷新本页，点击“查询”。</li></ol>
-      <p class="muted small">临时标签自动分组、读完关闭；等待验证时保留，停止等待或切换查询时清理。Cookie 留在浏览器内。<a href="https://github.com/BlackSlience-Reaper/egress-observatory/tree/master/browser-helper" target="_blank" rel="noopener noreferrer">源码与权限 ↗</a></p>
+      <p class="muted small">临时标签自动分组、读完关闭；等待验证时保留，停止等待或切换查询时清理。Cookie 留在浏览器内。<a href="https://github.com/LeistDev/egress-observatory-Global/tree/master/browser-helper" target="_blank" rel="noopener noreferrer">源码与权限 ↗</a></p>
       <details><summary>导入 IPinfo 网页</summary><p><a id="ipinfo-page-link" target="_blank" rel="noopener noreferrer">打开当前 IP 的 IPinfo 详情页 ↗</a>，全选复制页面文字，粘贴后点击导入。</p><textarea id="ipinfo-text" aria-label="IPinfo 网页文字" maxlength="120000"></textarea> <button id="ipinfo-apply" type="button">导入 IPinfo 字段</button><p id="ipinfo-message" role="status"></p></details>
       <details><summary>从 IPSuper 补全缺失类型</summary><p>将「导入类型」拖到书签栏，再打开当前 IP 的 IPSuper 查询。结果完整后点击书签，会在新页面按数据库补全缺失字段。</p><a id="ipsuper-bookmark" draggable="true">导入类型</a> · <a id="ipsuper-query" href="https://ipsuper.com/" target="_blank" rel="noopener noreferrer">打开 IPSuper 查询 ↗</a></details>
       <details><summary>从来源网页补全</summary><p>查询时会自动尝试来源网页。将「导入来源网页」拖到书签栏；在 IPHub、IPQualityScore、IPData、IPRegistry、DB-IP、Scamalytics、IP2Location、GreyNoise 或 ipapi.is 的目标结果页点击书签，可回传已显示的字段。只补充当前 IP 的缺失字段，同库合并。</p><a id="provider-bookmark" draggable="true">导入来源网页</a><p>也可粘贴网页报告 JSON：</p><textarea id="provider-text" aria-label="来源网页报告 JSON" maxlength="16000"></textarea> <button id="provider-apply" type="button">导入来源字段</button><p id="provider-message" role="status"></p></details>
@@ -156,7 +156,7 @@
         </div>
         <p id="own-key-status" class="muted small" role="status" aria-live="polite"></p>
       </form>
-      <p class="muted small">其他来源不允许浏览器直接调用，无法这样使用。如果你有多余的额度，可以<a href="https://github.com/BlackSlience-Reaper/egress-observatory#donating-api-keys" target="_blank" rel="noopener noreferrer">捐赠 key</a>。</p>
+      <p class="muted small">其他来源不允许浏览器直接调用，无法这样使用。如果你有多余的额度，可以<a href="https://github.com/LeistDev/egress-observatory-Global#donating-api-keys" target="_blank" rel="noopener noreferrer">捐赠 key</a>。</p>
       </details>
     </section>
 
