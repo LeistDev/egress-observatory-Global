@@ -213,6 +213,11 @@ function scoreDetailTranslate(text, langCode) {
   out = out.replace(/机器流量 ([\d.]+)%/g, (whole, pct) => (index === 0 ? `bot traffic ${pct}%` : `трафик ботов ${pct}%`));
   out = out.replace(/注册 (\d+) 年/g, (whole, years) => (index === 0 ? `registered ${years} years ago` : `зарегистрирован ${years} лет назад`));
   out = out.replace(/直接确认/g, index === 0 ? 'directly confirmed' : 'подтверждено напрямую');
+  out = out.replace(/类型确定度 (\d+)%,ASN 类型未确认,没有匿名或滥用记录;网站很少整段封禁这类地址/g, (whole, pct) => (
+    index === 0
+      ? `Type certainty ${pct}%, the ASN type is unconfirmed, and there are no anonymity or abuse records; sites rarely block whole ranges like this`
+      : `Уверенность типа ${pct}%, тип ASN не подтверждён, записей об анонимности или злоупотреблениях нет; сайты редко блокируют такие диапазоны целиком`
+  ));
   for (const [zh, names] of Object.entries(TYPE_NAMES)) out = out.split(zh).join(names[index]);
   if (out === before) return null;
   const cleaned = cleanupFragments(out).replace(/;(\S)/g, '; $1').replace(/(\S)\?/g, '$1 ?');
