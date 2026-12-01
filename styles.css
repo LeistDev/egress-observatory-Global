@@ -110,6 +110,9 @@
 * { box-sizing: border-box; }
 html { background: var(--ground); color: var(--text); font: var(--fs-body)/1.45 var(--font); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; min-height: 100vh; font-variant-numeric: tabular-nums; }
+/* Hold the first paint until the chosen language is applied, so the Chinese source never flashes. */
+html.i18n-loading { background: var(--ground); }
+html.i18n-loading body { visibility: hidden; }
 html.theme-fade, html.theme-fade * { transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), fill var(--dur) var(--ease), stroke var(--dur) var(--ease) !important; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
