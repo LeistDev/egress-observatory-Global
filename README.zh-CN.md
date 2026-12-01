@@ -1,6 +1,6 @@
 <div align="center">
 
-# Egress · IP 纯净度检测 — 全球版
+# Egress · IP 纯净度检测:全球版
 
 [English](README.md) · **简体中文** · [Русский](README.ru.md)
 
@@ -9,9 +9,9 @@
 
 **[打开翻译版网站 →](https://leistdev.github.io/egress-observatory-Global/)**
 
-这是面向全球用户的 [Egress](https://github.com/BlackSlience-Reaper/egress-observatory) **全球版**。界面已完整支持**英文**、**俄文**和**中文**，可在页头随时切换语言，默认英文。
+这是面向全球用户的 [Egress](https://github.com/BlackSlience-Reaper/egress-observatory) **全球版**。界面已完整支持**英文**、**俄文**和**中文**,可在页头随时切换语言,默认英文。
 
-评分引擎、数据来源和源代码与原项目一致，仅界面本地化和本版本的打包方式不同。
+评分引擎、数据来源和源代码与原项目一致,仅界面本地化和本版本的打包方式不同。
 
 完整文档(功能、评分规则、数据来源、隐私、本地运行和浏览器扩展)请见原仓库。**原仓库的 README 和文档为中文。**
 
