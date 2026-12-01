@@ -220,9 +220,9 @@ The chart below is served by the Star History dynamic API and updates automatica
  </picture>
 </a>
 
-## Contact and collaboration
+## Contact
 
-For advertising, data collaboration or other partnerships, contact [@BlackSlience](https://x.com/BlackSlience) on X. Bug reports and feature suggestions go to [Issues](https://github.com/LeistDev/egress-observatory-Global/issues); security issues should not be public — submit them through a [private vulnerability report](https://github.com/LeistDev/egress-observatory-Global/security/advisories/new).
+Bug reports and feature suggestions go to [Issues](https://github.com/LeistDev/egress-observatory-Global/issues); security issues should not be public — submit them through a [private vulnerability report](https://github.com/LeistDev/egress-observatory-Global/security/advisories/new).
 
 ## Sponsorship
 

@@ -142,7 +142,7 @@ python local_server.py
 
 ## 配置
 
-`config.js` 只放公开值：后端地址、Turnstile site key、reCAPTCHA site key。key 留空时对应实测显示“未配置”，不影响其他评分。两个 key 都要登记这些域名：`blackslience-reaper.github.io`、`127.0.0.1`、`localhost`。密钥只放在后端运行环境，不进入这个仓库。
+`config.js` 只放公开值:后端地址、Turnstile site key、reCAPTCHA site key。key 留空时对应实测显示“未配置”,不影响其他评分。两个 key 都要登记这些域名:`blackslience-reaper.github.io`、`127.0.0.1`、`localhost`。密钥只放在后端运行环境,不进入这个仓库。
 
 后端状态查询遇到连接失败会重试一次；“重新检测”和人机验证的“再测一次”会重新检查后端。状态查询失败时，Radar 和验证码仍会尝试各自接口，连接失败按实际错误显示。Google 脚本加载、初始化、执行和服务端校验均有超时，失败后保留重试按钮；只有后端明确返回缺少密钥时才显示“未配置”。
 
@@ -220,9 +220,9 @@ GitHub Actions 提供 PR 自动范围标签、Copilot 的 Python/Chromium 环境
  </picture>
 </a>
 
-## 联系与合作
+## 反馈
 
-广告投放、数据合作或其他合作，请在 X 上联系 [@BlackSlience](https://x.com/BlackSlience)。问题反馈和功能建议请走 [Issues](https://github.com/LeistDev/egress-observatory-Global/issues)；安全问题不要公开，请通过[私密漏洞报告](https://github.com/LeistDev/egress-observatory-Global/security/advisories/new)提交。
+问题反馈和功能建议请走 [Issues](https://github.com/LeistDev/egress-observatory-Global/issues);安全问题不要公开,请通过[私密漏洞报告](https://github.com/LeistDev/egress-observatory-Global/security/advisories/new)提交。
 
 ## 赞助
 

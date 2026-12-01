@@ -220,9 +220,9 @@ GitHub Actions автоматически проставляет метки об
  </picture>
 </a>
 
-## Контакты и сотрудничество
+## Контакты
 
-По вопросам рекламы, сотрудничества в области данных и других партнёрских предложений пишите в X [@BlackSlience](https://x.com/BlackSlience). О проблемах и предложениях по функциям сообщайте через [Issues](https://github.com/LeistDev/egress-observatory-Global/issues); о проблемах безопасности не пишите публично — используйте [приватный отчёт об уязвимости](https://github.com/LeistDev/egress-observatory-Global/security/advisories/new).
+О проблемах и предложениях по функциям сообщайте через [Issues](https://github.com/LeistDev/egress-observatory-Global/issues); о проблемах безопасности не пишите публично — используйте [приватный отчёт об уязвимости](https://github.com/LeistDev/egress-observatory-Global/security/advisories/new).
 
 ## Поддержка
 
