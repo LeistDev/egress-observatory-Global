@@ -275,6 +275,16 @@ function translateAttribute(el, name) {
   if (name === 'content' && !translatableContent(el)) return;
   const value = el.getAttribute(name);
   if (!value || !CJK.test(value)) return;
+  if (name === 'data-tip') {
+    let changed = false;
+    const lines = value.split('\n').map(line => {
+      const out = translate(line.trim());
+      if (out != null) changed = true;
+      return out ?? line.trim();
+    });
+    if (changed) el.setAttribute(name, lines.join('\n'));
+    return;
+  }
   const out = translate(value.trim().replace(/\s+/g, ' '));
   if (out != null) el.setAttribute(name, out);
 }
