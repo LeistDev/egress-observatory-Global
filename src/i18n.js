@@ -9,6 +9,7 @@
  */
 import { EN } from './i18n-en.js';
 import { RU } from './i18n-ru.js';
+import { FRAG_EN, FRAG_RU } from './i18n-frag.js';
 
 export const LANGS = ['zh', 'en', 'ru'];
 export const LANG_NAMES = { zh: '中文', en: 'English', ru: 'Русский' };
@@ -17,7 +18,50 @@ const CJK = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
 const DICTS = { en: EN, ru: RU };
 // Fragment fallback for the rare sentence that is assembled from several static
 // pieces at runtime. Filled only where scenario coverage leaves a gap.
-const FRAGMENTS = { en: {}, ru: {} };
+const FRAGMENTS = { en: FRAG_EN, ru: FRAG_RU };
+
+// The same sentence can use ASCII or fullwidth punctuation depending on the
+// render path. Canonicalise punctuation on both the dictionary keys and the
+// rendered text so one entry covers both spellings.
+const PUNCT = {
+  '：': ':', '，': ',', '。': '.', '；': ';', '！': '!', '？': '?',
+  '（': '(', '）': ')', '【': '[', '】': ']', '「': '"', '」': '"',
+  '“': '"', '”': '"', '‘': "'", '’': "'", '－': '-', '−': '-', '–': '-', '—': '-',
+  '～': '~', '　': ' ',
+};
+const PUNCT_RE = new RegExp(`[${Object.keys(PUNCT).join('')}]`, 'g');
+function canon(text) {
+  return text.replace(PUNCT_RE, char => PUNCT[char]).replace(/[\u200b\u200e\u200f\ufeff]/g, '');
+}
+const canonCache = {};
+// Timestamps in source tooltips vary with the run (and were captured with
+// different placeholders), so they are removed before lookup and appended back.
+const TS_RE = /(?:\{\d+\}|\d{1,4})-(?:\{\d+\}|\d{1,2})-(?:\{\d+\}|\d{1,2})T(?:\{\d+\}|\d{1,2}):(?:\{\d+\}|\d{1,2}):(?:\{\d+\}|\d{1,2})\.\d+Z/g;
+function stripTimestamps(text) {
+  const found = [];
+  const clean = text.replace(TS_RE, match => { found.push(match); return ' '; }).replace(/\s+/g, ' ').trim();
+  return { clean, found };
+}
+function renumber(text, mapping) {
+  return text.replace(/\{(\d+)\}/g, (whole, index) => (mapping.has(index) ? `{${mapping.get(index)}}` : whole));
+}
+function canonDict(langCode) {
+  if (canonCache[langCode]) return canonCache[langCode];
+  const out = Object.create(null);
+  for (const [key, value] of Object.entries(DICTS[langCode] || {})) {
+    const cleanKey = stripTimestamps(key).clean;
+    const cleanValue = stripTimestamps(value).clean;
+    const mapping = new Map();
+    let next = 0;
+    const newKey = cleanKey.replace(/\{(\d+)\}/g, (whole, index) => {
+      if (!mapping.has(index)) mapping.set(index, String(next++));
+      return `{${mapping.get(index)}}`;
+    });
+    out[canon(newKey)] = renumber(cleanValue, mapping);
+  }
+  canonCache[langCode] = out;
+  return out;
+}
 
 // Same tokenisation used when the dictionary was captured from the live page:
 // an IPv4, an IPv6, or a standalone number (not part of a word, version or /prefix).
@@ -55,10 +99,24 @@ function guessLanguage() {
 
 export const lang = guessLanguage();
 
+const fragKeyCache = {};
+function sortedFragments(langCode) {
+  if (!fragKeyCache[langCode]) {
+    fragKeyCache[langCode] = Object.keys(FRAGMENTS[langCode] || {}).sort((a, b) => b.length - a.length);
+  }
+  return fragKeyCache[langCode];
+}
+function cleanupFragments(text) {
+  return text
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([,.;:!?%)\]}»”’])/g, '$1')
+    .replace(/([([{«“‘])\s+/g, '$1')
+    .trim();
+}
 function fragmentTranslate(langCode, text) {
   const dict = FRAGMENTS[langCode];
-  if (!dict || !Object.keys(dict).length) return null;
-  const keys = Object.keys(dict).sort((a, b) => b.length - a.length);
+  const keys = sortedFragments(langCode);
+  if (!keys.length) return null;
   let out = '';
   let changed = false;
   for (let i = 0; i < text.length;) {
@@ -66,21 +124,30 @@ function fragmentTranslate(langCode, text) {
     for (const key of keys) {
       if (text.startsWith(key, i)) { hit = key; break; }
     }
-    if (hit) { out += dict[hit]; i += hit.length; changed = true; }
+    if (hit) { out += dict[hit] + ' '; i += hit.length; changed = true; }
     else out += text[i++];
   }
-  return changed ? out.replace(/\s+/g, ' ').trim() : null;
+  return changed ? cleanupFragments(out) : null;
 }
 
 /** Translate one trimmed string; returns null when no rule matches. */
 export function translate(text) {
   if (lang === 'zh' || !CJK.test(text)) return null;
-  const dict = DICTS[lang];
+  const dict = canonDict(lang);
   if (!dict) return null;
-  const { key, values } = normalize(text);
-  if (Object.hasOwn(dict, key)) return format(dict[key], values);
-  if (Object.hasOwn(dict, text)) return dict[text];
-  return fragmentTranslate(lang, text);
+  const { clean, found } = stripTimestamps(text);
+  const source = clean || text;
+  const { key, values } = normalize(source);
+  const lookup = canon(key);
+  let out = null;
+  if (Object.hasOwn(dict, lookup)) out = format(dict[lookup], values);
+  else {
+    const plain = canon(source);
+    if (Object.hasOwn(dict, plain)) out = format(dict[plain], values);
+    else out = fragmentTranslate(lang, source);
+  }
+  if (out != null && found.length) out = `${out} · ${found.join(' · ')}`;
+  return out;
 }
 
 function translateTextNode(node) {
