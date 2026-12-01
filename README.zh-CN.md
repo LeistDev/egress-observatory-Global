@@ -8,14 +8,14 @@
 
 打开即检测本机出口 IP，给出一个能说清每一分扣在哪里的质量分。
 
-[![在线使用](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-Egress-2563eb)](https://blackslience-reaper.github.io/egress-observatory/)
-[![Stars](https://img.shields.io/github/stars/BlackSlience-Reaper/egress-observatory?style=flat)](https://github.com/BlackSlience-Reaper/egress-observatory/stargazers)
+[![在线使用](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-Egress-2563eb)](https://leistdev.github.io/egress-observatory-Global/)
+[![Stars](https://img.shields.io/github/stars/LeistDev/egress-observatory-Global?style=flat)](https://github.com/LeistDev/egress-observatory-Global/stargazers)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 [![爱发电](https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E8%B5%9E%E5%8A%A9-946ce6)](https://ifdian.net/a/Harukili)
 
 **v2.0 · 2026-11-05**
 
-[**打开网站**](https://blackslience-reaper.github.io/egress-observatory/) · [评分规则](SCORING.md) · [数据来源](DATA-SOURCES.md) · [浏览器扩展](browser-helper/README.md) · [参与开发](CONTRIBUTING.md)
+[**打开网站**](https://leistdev.github.io/egress-observatory-Global/) · [评分规则](SCORING.md) · [数据来源](DATA-SOURCES.md) · [浏览器扩展](browser-helper/README.md) · [参与开发](CONTRIBUTING.md)
 
 </div>
 
@@ -71,9 +71,9 @@ Egress 联合 20 多个 IP 数据库、16 个 DNS 黑名单、17 个威胁、代
 - Opera 加载项：Opera，待上架；也可借助 Opera 的“Install Chrome Extensions”扩展从 Chrome 网上应用店安装
 <!-- /helper-stores -->
 
-**离线安装**（访问不了 Chrome 网上应用店，或想先审查代码时）：[**下载 Chrome 扩展 v1.3.5（ZIP）**](https://blackslience-reaper.github.io/egress-observatory/downloads/egress-browser-helper-v1.3.5.zip)，在扩展管理页开启开发者模式后加载解压出的 `browser-helper` 文件夹，详见[安装说明](browser-helper/README.md)。离线包适用于 Chrome、Edge 等 Chromium 浏览器；Firefox 只能安装商店签名的版本。
+**离线安装**（访问不了 Chrome 网上应用店，或想先审查代码时）：[**下载 Chrome 扩展 v1.3.5（ZIP）**](https://leistdev.github.io/egress-observatory-Global/downloads/egress-browser-helper-v1.3.5.zip)，在扩展管理页开启开发者模式后加载解压出的 `browser-helper` 文件夹，详见[安装说明](browser-helper/README.md)。离线包适用于 Chrome、Edge 等 Chromium 浏览器；Firefox 只能安装商店签名的版本。
 
-[扩展隐私政策](https://blackslience-reaper.github.io/egress-observatory/privacy.html)
+[扩展隐私政策](https://leistdev.github.io/egress-observatory-Global/privacy.html)
 
 扩展使用访客当前的浏览器会话增强本机结果，覆盖 18 个来源，补齐接口缺失的字段：
 
@@ -88,9 +88,9 @@ Egress 联合 20 多个 IP 数据库、16 个 DNS 黑名单、17 个威胁、代
 
 ## 自动代码审查
 
-[OpenAI PR Review](https://github.com/BlackSlience-Reaper/egress-observatory/actions/workflows/openai-review.yml) 在具备仓库写权限的触发者更新同仓库非草稿 PR 时自动运行，固定使用 `gpt-6-astra`、Medium 推理强度，并以 `github-actions[bot]` 发布绑定实际 head commit 的 GitHub Review。新提交会取消旧运行，过期、已关闭或已转为草稿的 PR 不发布报告；审查只发表意见，不批准或合并 PR。
+[OpenAI PR Review](https://github.com/LeistDev/egress-observatory-Global/actions/workflows/openai-review.yml) 在具备仓库写权限的触发者更新同仓库非草稿 PR 时自动运行，固定使用 `gpt-6-astra`、Medium 推理强度，并以 `github-actions[bot]` 发布绑定实际 head commit 的 GitHub Review。新提交会取消旧运行，过期、已关闭或已转为草稿的 PR 不发布报告；审查只发表意见，不批准或合并 PR。
 
-仓库管理员在 [Actions Secrets](https://github.com/BlackSlience-Reaper/egress-observatory/settings/secrets/actions) 配置专用的 `OPENAI_API_KEY` 后生效，调用计入该 key 所属 OpenAI API 项目。缺少密钥时工作流摘要会明确显示待配置并跳过审查。维护者也可在工作流页面点击 **Run workflow**，输入 PR 编号手动运行；fork PR 使用这个维护者入口。
+仓库管理员在 [Actions Secrets](https://github.com/LeistDev/egress-observatory-Global/settings/secrets/actions) 配置专用的 `OPENAI_API_KEY` 后生效，调用计入该 key 所属 OpenAI API 项目。缺少密钥时工作流摘要会明确显示待配置并跳过审查。维护者也可在工作流页面点击 **Run workflow**，输入 PR 编号手动运行；fork PR 使用这个维护者入口。
 
 审查规则保存在 [`.github/codex/review.md`](.github/codex/review.md)，从默认分支读取。审查 job 对代码只读、禁止联网和执行项目代码，发布 job 独立运行且不接触 OpenAI 密钥；默认仅有仓库写权限的触发者可以调用模型。报告区分静态证据与实际运行，遵守不新增、不运行测试的项目规则。GitHub 自动审查与 OpenAI Platform 中保存的 Agent 定义分别配置。
 
@@ -196,7 +196,7 @@ python local_server.py
 
 ## 参与开发
 
-任务统一放在 [Issues](https://github.com/BlackSlience-Reaper/egress-observatory/issues)，通过 PR 合入，`master` 受保护。反馈问题或提议新数据源时请[选择对应模板](https://github.com/BlackSlience-Reaper/egress-observatory/issues/new/choose)，并注意不要公开真实 IP。
+任务统一放在 [Issues](https://github.com/LeistDev/egress-observatory-Global/issues)，通过 PR 合入，`master` 受保护。反馈问题或提议新数据源时请[选择对应模板](https://github.com/LeistDev/egress-observatory-Global/issues/new/choose)，并注意不要公开真实 IP。
 
 线上后端不在这个仓库，参与开发不需要后端权限或 key。环境配置（含 Windows）、分支约定和各模块的改动要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
@@ -204,25 +204,25 @@ python local_server.py
 
 仓库规则统一维护在 [AGENTS.md](AGENTS.md)，Claude 和 Copilot 入口引用同一份规则。Codex 项目技能提供 `$egress-change`（开发、修复与交接）和 `$egress-release`（扩展打包与发布）；可直接在仓库内调用，示例和证据格式见 [Agent 工作流](docs/agent-workflow.md)。
 
-GitHub Actions 提供 PR 自动范围标签、Copilot 的 Python/Chromium 环境准备，以及 [扩展 draft Release](https://github.com/BlackSlience-Reaper/egress-observatory/actions/workflows/helper-release.yml) 入口。Dependabot 每周检查 Actions 与 Python 依赖。默认分支保留 PR、squash 历史和讨论解决规则，交付记录实际调用入口及观察结果。
+GitHub Actions 提供 PR 自动范围标签、Copilot 的 Python/Chromium 环境准备，以及 [扩展 draft Release](https://github.com/LeistDev/egress-observatory-Global/actions/workflows/helper-release.yml) 入口。Dependabot 每周检查 Actions 与 Python 依赖。默认分支保留 PR、squash 历史和讨论解决规则，交付记录实际调用入口及观察结果。
 
-网站发布从 [Deploy Pages → Run workflow](https://github.com/BlackSlience-Reaper/egress-observatory/actions/workflows/deploy-page.yml) 手动运行，分支选择 `master`。合并和 push 均不触发网站部署。
+网站发布从 [Deploy Pages → Run workflow](https://github.com/LeistDev/egress-observatory-Global/actions/workflows/deploy-page.yml) 手动运行，分支选择 `master`。合并和 push 均不触发网站部署。
 
 ## Star History
 
 下图由 Star History 动态接口提供，会自动更新，无需定期修改 README。图片服务与 GitHub 的缓存可能延迟展示；点击图表可打开交互页面。
 
-<a href="https://www.star-history.com/?type=date&repos=BlackSlience-Reaper%2Fegress-observatory">
+<a href="https://www.star-history.com/?type=date&repos=LeistDev%2Fegress-observatory-Global">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=BlackSlience-Reaper/egress-observatory&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=BlackSlience-Reaper/egress-observatory&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=BlackSlience-Reaper/egress-observatory&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=LeistDev/egress-observatory-Global&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=LeistDev/egress-observatory-Global&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=LeistDev/egress-observatory-Global&type=date&legend=top-left" />
  </picture>
 </a>
 
 ## 联系与合作
 
-广告投放、数据合作或其他合作，请在 X 上联系 [@BlackSlience](https://x.com/BlackSlience)。问题反馈和功能建议请走 [Issues](https://github.com/BlackSlience-Reaper/egress-observatory/issues)；安全问题不要公开，请通过[私密漏洞报告](https://github.com/BlackSlience-Reaper/egress-observatory/security/advisories/new)提交。
+广告投放、数据合作或其他合作，请在 X 上联系 [@BlackSlience](https://x.com/BlackSlience)。问题反馈和功能建议请走 [Issues](https://github.com/LeistDev/egress-observatory-Global/issues)；安全问题不要公开，请通过[私密漏洞报告](https://github.com/LeistDev/egress-observatory-Global/security/advisories/new)提交。
 
 ## 赞助
 

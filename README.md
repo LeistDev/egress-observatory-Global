@@ -8,14 +8,14 @@
 
 Open it and it detects your local exit IP, then gives you a quality score that explains exactly where every point was lost.
 
-[![Use online](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-Egress-2563eb)](https://blackslience-reaper.github.io/egress-observatory/)
-[![Stars](https://img.shields.io/github/stars/BlackSlience-Reaper/egress-observatory?style=flat)](https://github.com/BlackSlience-Reaper/egress-observatory/stargazers)
+[![Use online](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-Egress-2563eb)](https://leistdev.github.io/egress-observatory-Global/)
+[![Stars](https://img.shields.io/github/stars/LeistDev/egress-observatory-Global?style=flat)](https://github.com/LeistDev/egress-observatory-Global/stargazers)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 [![Afdian](https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E8%B5%9E%E5%8A%A9-946ce6)](https://ifdian.net/a/Harukili)
 
 **v2.0 · 2026-11-05**
 
-[**Open the website**](https://blackslience-reaper.github.io/egress-observatory/) · [Scoring rules](SCORING.md) (in Chinese) · [Data sources](DATA-SOURCES.md) (in Chinese) · [Browser extension](browser-helper/README.md) · [Contribute](CONTRIBUTING.md)
+[**Open the website**](https://leistdev.github.io/egress-observatory-Global/) · [Scoring rules](SCORING.md) (in Chinese) · [Data sources](DATA-SOURCES.md) (in Chinese) · [Browser extension](browser-helper/README.md) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
@@ -71,9 +71,9 @@ It works without installing: by default the website reads IPSuper's per-database
 - Opera add-ons: Opera; pending publication; you can also install from the Chrome Web Store via Opera's "Install Chrome Extensions" extension
 <!-- /helper-stores -->
 
-**Offline install** (if you cannot reach the Chrome Web Store, or want to review the code first): [**Download the Chrome extension v1.3.5 (ZIP)**](https://blackslience-reaper.github.io/egress-observatory/downloads/egress-browser-helper-v1.3.5.zip), then enable developer mode on the extensions page and load the extracted `browser-helper` folder; see the [installation instructions](browser-helper/README.md) for details. The offline package works for Chrome, Edge and other Chromium browsers; Firefox can only install the store-signed version.
+**Offline install** (if you cannot reach the Chrome Web Store, or want to review the code first): [**Download the Chrome extension v1.3.5 (ZIP)**](https://leistdev.github.io/egress-observatory-Global/downloads/egress-browser-helper-v1.3.5.zip), then enable developer mode on the extensions page and load the extracted `browser-helper` folder; see the [installation instructions](browser-helper/README.md) for details. The offline package works for Chrome, Edge and other Chromium browsers; Firefox can only install the store-signed version.
 
-[Extension privacy policy](https://blackslience-reaper.github.io/egress-observatory/privacy.html)
+[Extension privacy policy](https://leistdev.github.io/egress-observatory-Global/privacy.html)
 
 The extension uses the visitor's current browser session to enhance the local results, covering 18 sources and filling in fields the APIs are missing:
 
@@ -88,9 +88,9 @@ Maintainers run `python browser-helper/pack.py` in the repository root to genera
 
 ## Automated code review
 
-[OpenAI PR Review](https://github.com/BlackSlience-Reaper/egress-observatory/actions/workflows/openai-review.yml) runs automatically when a triggerer with repository write access updates a non-draft PR from the same repository. It always uses `gpt-6-astra` with Medium reasoning effort and publishes a GitHub Review bound to the actual head commit as `github-actions[bot]`. A new commit cancels the previous run, and stale, closed or draft-converted PRs get no report; the review only states opinions and never approves or merges a PR.
+[OpenAI PR Review](https://github.com/LeistDev/egress-observatory-Global/actions/workflows/openai-review.yml) runs automatically when a triggerer with repository write access updates a non-draft PR from the same repository. It always uses `gpt-6-astra` with Medium reasoning effort and publishes a GitHub Review bound to the actual head commit as `github-actions[bot]`. A new commit cancels the previous run, and stale, closed or draft-converted PRs get no report; the review only states opinions and never approves or merges a PR.
 
-It takes effect once a repository admin configures a dedicated `OPENAI_API_KEY` in [Actions Secrets](https://github.com/BlackSlience-Reaper/egress-observatory/settings/secrets/actions); calls count against the OpenAI API project that owns the key. When the key is missing, the workflow summary clearly shows that it needs configuration and skips the review. Maintainers can also click **Run workflow** on the workflow page and enter a PR number to run it manually; fork PRs use this maintainer entry point.
+It takes effect once a repository admin configures a dedicated `OPENAI_API_KEY` in [Actions Secrets](https://github.com/LeistDev/egress-observatory-Global/settings/secrets/actions); calls count against the OpenAI API project that owns the key. When the key is missing, the workflow summary clearly shows that it needs configuration and skips the review. Maintainers can also click **Run workflow** on the workflow page and enter a PR number to run it manually; fork PRs use this maintainer entry point.
 
 The review rules live in [`.github/codex/review.md`](.github/codex/review.md) and are read from the default branch. The review job is read-only on code and forbids network access and execution of project code; the publish job runs separately and never touches the OpenAI key; by default only triggerers with repository write access can call the model. Reports distinguish static evidence from actual runs and follow the project rule of not adding or running tests. GitHub's automated review and the Agent definition stored in the OpenAI Platform are configured separately.
 
@@ -196,7 +196,7 @@ The IP being checked is sent to the data services listed above; the live connect
 
 ## Contributing
 
-Tasks live in [Issues](https://github.com/BlackSlience-Reaper/egress-observatory/issues), changes land through PRs, and `master` is protected. When reporting a problem or proposing a new data source, please [choose the matching template](https://github.com/BlackSlience-Reaper/egress-observatory/issues/new/choose), and be careful not to expose real IPs.
+Tasks live in [Issues](https://github.com/LeistDev/egress-observatory-Global/issues), changes land through PRs, and `master` is protected. When reporting a problem or proposing a new data source, please [choose the matching template](https://github.com/LeistDev/egress-observatory-Global/issues/new/choose), and be careful not to expose real IPs.
 
 The online backend is not in this repository, so contributing needs no backend access or key. Environment setup (including Windows), branch conventions and the change requirements for each module are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -204,25 +204,25 @@ The online backend is not in this repository, so contributing needs no backend a
 
 Repository rules are maintained in one place at [AGENTS.md](AGENTS.md), and the Claude and Copilot entry points reference the same rules. Codex project skills provide `$egress-change` (development, fixes and handover) and `$egress-release` (extension packaging and release); they can be invoked directly inside the repository, with examples and evidence formats in the [Agent workflow](docs/agent-workflow.md).
 
-GitHub Actions provides automatic PR scope labels, Python/Chromium environment setup for Copilot, and an [extension draft Release](https://github.com/BlackSlience-Reaper/egress-observatory/actions/workflows/helper-release.yml) entry point. Dependabot checks Actions and Python dependencies weekly. The default branch keeps PRs, squash history and discussion-resolution rules, and deliveries record the entry points actually invoked and the observed results.
+GitHub Actions provides automatic PR scope labels, Python/Chromium environment setup for Copilot, and an [extension draft Release](https://github.com/LeistDev/egress-observatory-Global/actions/workflows/helper-release.yml) entry point. Dependabot checks Actions and Python dependencies weekly. The default branch keeps PRs, squash history and discussion-resolution rules, and deliveries record the entry points actually invoked and the observed results.
 
-Website deployment is run manually from [Deploy Pages → Run workflow](https://github.com/BlackSlience-Reaper/egress-observatory/actions/workflows/deploy-page.yml) with the `master` branch selected. Neither merging nor pushing triggers a website deployment.
+Website deployment is run manually from [Deploy Pages → Run workflow](https://github.com/LeistDev/egress-observatory-Global/actions/workflows/deploy-page.yml) with the `master` branch selected. Neither merging nor pushing triggers a website deployment.
 
 ## Star History
 
 The chart below is served by the Star History dynamic API and updates automatically, so the README needs no periodic edits. The image service and GitHub caches may delay what is displayed; clicking the chart opens an interactive page.
 
-<a href="https://www.star-history.com/?type=date&repos=BlackSlience-Reaper%2Fegress-observatory">
+<a href="https://www.star-history.com/?type=date&repos=LeistDev%2Fegress-observatory-Global">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=BlackSlience-Reaper/egress-observatory&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=BlackSlience-Reaper/egress-observatory&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=BlackSlience-Reaper/egress-observatory&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=LeistDev/egress-observatory-Global&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=LeistDev/egress-observatory-Global&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=LeistDev/egress-observatory-Global&type=date&legend=top-left" />
  </picture>
 </a>
 
 ## Contact and collaboration
 
-For advertising, data collaboration or other partnerships, contact [@BlackSlience](https://x.com/BlackSlience) on X. Bug reports and feature suggestions go to [Issues](https://github.com/BlackSlience-Reaper/egress-observatory/issues); security issues should not be public — submit them through a [private vulnerability report](https://github.com/BlackSlience-Reaper/egress-observatory/security/advisories/new).
+For advertising, data collaboration or other partnerships, contact [@BlackSlience](https://x.com/BlackSlience) on X. Bug reports and feature suggestions go to [Issues](https://github.com/LeistDev/egress-observatory-Global/issues); security issues should not be public — submit them through a [private vulnerability report](https://github.com/LeistDev/egress-observatory-Global/security/advisories/new).
 
 ## Sponsorship
 

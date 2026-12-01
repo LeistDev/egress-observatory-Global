@@ -8,14 +8,14 @@
 
 Открываете страницу — и сервис проверяет внешний IP, выдавая оценку качества, где видно, за что снят каждый балл.
 
-[![Онлайн](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-Egress-2563eb)](https://blackslience-reaper.github.io/egress-observatory/)
-[![Stars](https://img.shields.io/github/stars/BlackSlience-Reaper/egress-observatory?style=flat)](https://github.com/BlackSlience-Reaper/egress-observatory/stargazers)
+[![Онлайн](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-Egress-2563eb)](https://leistdev.github.io/egress-observatory-Global/)
+[![Stars](https://img.shields.io/github/stars/LeistDev/egress-observatory-Global?style=flat)](https://github.com/LeistDev/egress-observatory-Global/stargazers)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 [![Afdian](https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E8%B5%9E%E5%8A%A9-946ce6)](https://ifdian.net/a/Harukili)
 
 **v2.0 · 2026-11-05**
 
-[**Открыть сайт**](https://blackslience-reaper.github.io/egress-observatory/) · [Правила оценки](SCORING.md) (на китайском) · [Источники данных](DATA-SOURCES.md) (на китайском) · [Браузерное расширение](browser-helper/README.md) · [Участие в разработке](CONTRIBUTING.md)
+[**Открыть сайт**](https://leistdev.github.io/egress-observatory-Global/) · [Правила оценки](SCORING.md) (на китайском) · [Источники данных](DATA-SOURCES.md) (на китайском) · [Браузерное расширение](browser-helper/README.md) · [Участие в разработке](CONTRIBUTING.md)
 
 </div>
 
@@ -71,9 +71,9 @@ Egress объединяет более 20 IP-баз данных, 16 DNS-блэ�
 - Дополнения Opera: Opera — ожидает публикации; также можно установить из Chrome Web Store с помощью расширения Opera «Install Chrome Extensions»
 <!-- /helper-stores -->
 
-**Офлайн-установка** (если нет доступа к Chrome Web Store или хочется сначала изучить код): [**Скачать расширение для Chrome v1.3.5 (ZIP)**](https://blackslience-reaper.github.io/egress-observatory/downloads/egress-browser-helper-v1.3.5.zip), затем включите режим разработчика на странице управления расширениями и загрузите распакованную папку `browser-helper`, подробности — в [инструкции по установке](browser-helper/README.md). Офлайн-пакет подходит для Chrome, Edge и других браузеров на Chromium; в Firefox можно установить только версию, подписанную магазином.
+**Офлайн-установка** (если нет доступа к Chrome Web Store или хочется сначала изучить код): [**Скачать расширение для Chrome v1.3.5 (ZIP)**](https://leistdev.github.io/egress-observatory-Global/downloads/egress-browser-helper-v1.3.5.zip), затем включите режим разработчика на странице управления расширениями и загрузите распакованную папку `browser-helper`, подробности — в [инструкции по установке](browser-helper/README.md). Офлайн-пакет подходит для Chrome, Edge и других браузеров на Chromium; в Firefox можно установить только версию, подписанную магазином.
 
-[Политика конфиденциальности расширения](https://blackslience-reaper.github.io/egress-observatory/privacy.html)
+[Политика конфиденциальности расширения](https://leistdev.github.io/egress-observatory-Global/privacy.html)
 
 Расширение использует текущую браузерную сессию посетителя, чтобы усилить локальные результаты: оно охватывает 18 источников и заполняет поля, которых нет в API:
 
@@ -88,9 +88,9 @@ Egress объединяет более 20 IP-баз данных, 16 DNS-блэ�
 
 ## Автоматический обзор кода
 
-[OpenAI PR Review](https://github.com/BlackSlience-Reaper/egress-observatory/actions/workflows/openai-review.yml) запускается автоматически, когда пользователь с правом записи в репозиторий обновляет нечерновой PR из этого же репозитория; всегда используется `gpt-6-astra` с уровнем рассуждений Medium, а от имени `github-actions[bot]` публикуется GitHub Review, привязанный к фактическому head commit. Новый коммит отменяет предыдущий запуск; для устаревших, закрытых или переведённых в черновик PR отчёт не публикуется; проверка только высказывает мнение и не одобряет и не сливает PR.
+[OpenAI PR Review](https://github.com/LeistDev/egress-observatory-Global/actions/workflows/openai-review.yml) запускается автоматически, когда пользователь с правом записи в репозиторий обновляет нечерновой PR из этого же репозитория; всегда используется `gpt-6-astra` с уровнем рассуждений Medium, а от имени `github-actions[bot]` публикуется GitHub Review, привязанный к фактическому head commit. Новый коммит отменяет предыдущий запуск; для устаревших, закрытых или переведённых в черновик PR отчёт не публикуется; проверка только высказывает мнение и не одобряет и не сливает PR.
 
-Функция включается после того, как администратор репозитория настроит отдельный `OPENAI_API_KEY` в [Actions Secrets](https://github.com/BlackSlience-Reaper/egress-observatory/settings/secrets/actions); вызовы засчитываются проекту OpenAI API, которому принадлежит этот key. Если ключа нет, в описании workflow явно указывается, что его нужно настроить, и проверка пропускается. Сопровождающий также может на странице workflow нажать **Run workflow** и запустить проверку вручную, указав номер PR; для PR из форков используется этот же вход для сопровождающего.
+Функция включается после того, как администратор репозитория настроит отдельный `OPENAI_API_KEY` в [Actions Secrets](https://github.com/LeistDev/egress-observatory-Global/settings/secrets/actions); вызовы засчитываются проекту OpenAI API, которому принадлежит этот key. Если ключа нет, в описании workflow явно указывается, что его нужно настроить, и проверка пропускается. Сопровождающий также может на странице workflow нажать **Run workflow** и запустить проверку вручную, указав номер PR; для PR из форков используется этот же вход для сопровождающего.
 
 Правила проверки хранятся в [`.github/codex/review.md`](.github/codex/review.md) и читаются из ветки по умолчанию. Job проверки имеет доступ к коду только для чтения, ему запрещён выход в сеть и выполнение кода проекта; job публикации работает отдельно и не касается ключа OpenAI; по умолчанию вызывать модель могут только пользователи с правом записи в репозиторий. В отчёте различаются статические свидетельства и фактический запуск, соблюдается правило проекта не добавлять и не запускать тесты. Автоматическая проверка GitHub и определение агента, сохранённое в OpenAI Platform, настраиваются отдельно.
 
@@ -196,7 +196,7 @@ python local_server.py
 
 ## Участие в разработке
 
-Задачи ведутся в [Issues](https://github.com/BlackSlience-Reaper/egress-observatory/issues), изменения попадают через PR, а `master` защищён. Сообщая о проблеме или предлагая новый источник данных, [выберите подходящий шаблон](https://github.com/BlackSlience-Reaper/egress-observatory/issues/new/choose) и не публикуйте реальный IP.
+Задачи ведутся в [Issues](https://github.com/LeistDev/egress-observatory-Global/issues), изменения попадают через PR, а `master` защищён. Сообщая о проблеме или предлагая новый источник данных, [выберите подходящий шаблон](https://github.com/LeistDev/egress-observatory-Global/issues/new/choose) и не публикуйте реальный IP.
 
 Онлайн-бэкенд находится не в этом репозитории, поэтому для участия в разработке не нужны права на бэкенд или key. Настройка окружения (в том числе в Windows), соглашения о ветках и требования к изменениям в каждом модуле описаны в [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -204,25 +204,25 @@ python local_server.py
 
 Правила репозитория ведутся в одном месте — [AGENTS.md](AGENTS.md), и точки входа Claude и Copilot ссылаются на одни и те же правила. Проектные навыки Codex предоставляют `$egress-change` (разработка, исправления и передача) и `$egress-release` (сборка и публикация расширения); их можно вызывать прямо в репозитории, примеры и формат свидетельств — в [Рабочем процессе агента](docs/agent-workflow.md).
 
-GitHub Actions автоматически проставляет метки области для PR, готовит окружение Python/Chromium для Copilot и предоставляет точку входа для [черновика Release расширения](https://github.com/BlackSlience-Reaper/egress-observatory/actions/workflows/helper-release.yml). Dependabot раз в неделю проверяет зависимости Actions и Python. В ветке по умолчанию сохраняются правила для PR, squash-истории и разрешения обсуждений; в отчёте о результате фиксируются фактически вызванные точки входа и наблюдаемые результаты.
+GitHub Actions автоматически проставляет метки области для PR, готовит окружение Python/Chromium для Copilot и предоставляет точку входа для [черновика Release расширения](https://github.com/LeistDev/egress-observatory-Global/actions/workflows/helper-release.yml). Dependabot раз в неделю проверяет зависимости Actions и Python. В ветке по умолчанию сохраняются правила для PR, squash-истории и разрешения обсуждений; в отчёте о результате фиксируются фактически вызванные точки входа и наблюдаемые результаты.
 
-Публикация сайта запускается вручную через [Deploy Pages → Run workflow](https://github.com/BlackSlience-Reaper/egress-observatory/actions/workflows/deploy-page.yml) с выбором ветки `master`. Ни слияния, ни push не запускают развёртывание сайта.
+Публикация сайта запускается вручную через [Deploy Pages → Run workflow](https://github.com/LeistDev/egress-observatory-Global/actions/workflows/deploy-page.yml) с выбором ветки `master`. Ни слияния, ни push не запускают развёртывание сайта.
 
 ## Star History
 
 Приведённый ниже график предоставляется динамическим API Star History и обновляется автоматически, поэтому README не нужно периодически править. Кэш сервиса изображений и GitHub может показывать данные с задержкой; по клику на график открывается интерактивная страница.
 
-<a href="https://www.star-history.com/?type=date&repos=BlackSlience-Reaper%2Fegress-observatory">
+<a href="https://www.star-history.com/?type=date&repos=LeistDev%2Fegress-observatory-Global">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=BlackSlience-Reaper/egress-observatory&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=BlackSlience-Reaper/egress-observatory&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=BlackSlience-Reaper/egress-observatory&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=LeistDev/egress-observatory-Global&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=LeistDev/egress-observatory-Global&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=LeistDev/egress-observatory-Global&type=date&legend=top-left" />
  </picture>
 </a>
 
 ## Контакты и сотрудничество
 
-По вопросам рекламы, сотрудничества в области данных и других партнёрских предложений пишите в X [@BlackSlience](https://x.com/BlackSlience). О проблемах и предложениях по функциям сообщайте через [Issues](https://github.com/BlackSlience-Reaper/egress-observatory/issues); о проблемах безопасности не пишите публично — используйте [приватный отчёт об уязвимости](https://github.com/BlackSlience-Reaper/egress-observatory/security/advisories/new).
+По вопросам рекламы, сотрудничества в области данных и других партнёрских предложений пишите в X [@BlackSlience](https://x.com/BlackSlience). О проблемах и предложениях по функциям сообщайте через [Issues](https://github.com/LeistDev/egress-observatory-Global/issues); о проблемах безопасности не пишите публично — используйте [приватный отчёт об уязвимости](https://github.com/LeistDev/egress-observatory-Global/security/advisories/new).
 
 ## Поддержка
 
