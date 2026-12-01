@@ -63,7 +63,7 @@ const ICONS = {
   pending: '<svg viewBox="0 0 16 16" aria-hidden="true" class="spin"><circle cx="8" cy="8" r="6" stroke-dasharray="26 12"/></svg>',
 };
 const icon = level => `<span class="ico ico-${level}">${ICONS[level] || ICONS.none}</span>`;
-const flag = code => code ? `<img class="flag" src="${mock ? mock.flag(code) : `https://flagcdn.com/w40/${esc(code.toLowerCase())}.png`}" alt="" width="20" height="15" loading="lazy" referrerpolicy="no-referrer">` : '';
+const flag = code => code ? `<img class="flag" src="${mock ? mock.flag(code) : `https://flagcdn.com/w40/${esc(code.toLowerCase())}.png`}" alt="" width="20" height="15" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : '';
 /** Shown wherever a value is still on its way from a third-party source, so it never reads as "no data". */
 const WAIT = '<span class="wait">等待第三方返回…</span>';
 const place = (code, city) => code ? `${flag(code)}<span>${city ? `${esc(city)}，` : ''}${esc(countryName(code))}</span>` : '<span class="muted">—</span>';

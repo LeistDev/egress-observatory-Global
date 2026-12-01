@@ -592,6 +592,7 @@ body:not(.has-result) #checks:not(:empty), body:not(.has-result) #uses:not(:empt
 .asn-holder { overflow-wrap: anywhere; }
 .asn-class { flex: none; }
 .addr-row dt { white-space: nowrap; }
+.addr .tag2 { max-width: 100%; white-space: normal; text-align: center; }
 
 /* bonuses */
 .deductions li.plus b { color: var(--good); }

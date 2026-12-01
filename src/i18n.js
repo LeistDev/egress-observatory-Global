@@ -27,7 +27,7 @@ const PUNCT = {
   '：': ':', '，': ',', '、': ',', '。': '.', '；': ';', '！': '!', '？': '?',
   '（': '(', '）': ')', '【': '[', '】': ']', '「': '"', '」': '"',
   '“': '"', '”': '"', '‘': "'", '’': "'", '－': '-', '−': '-', '–': '-', '—': '-',
-  '～': '~', '　': ' ',
+  '…': '...', '～': '~', '　': ' ',
 };
 const PUNCT_RE = new RegExp(`[${Object.keys(PUNCT).join('')}]`, 'g');
 function canon(text) {
@@ -219,6 +219,14 @@ function scoreDetailTranslate(text, langCode) {
   return CJK.test(cleaned) ? null : cleaned;
 }
 
+function enPlural(text) {
+  const pick = (n, one, many) => Number(n) === 1 ? one : many;
+  return text
+    .replace(/No record (\d+) source(s)?\b/g, (whole, n) => `No record for ${n} ${pick(n, 'source', 'sources')}`)
+    .replace(/(?<!\/)(\d+) sources\b/g, (whole, n) => `${n} ${pick(n, 'source', 'sources')}`)
+    .replace(/(?<!\/)(\d+) source\b/g, (whole, n) => `${n} ${pick(n, 'source', 'sources')}`);
+}
+
 function ruPlural(text) {
   const pick = (n, one, few, many) => {
     const mod100 = Math.abs(n) % 100;
@@ -231,7 +239,10 @@ function ruPlural(text) {
     .replace(/(?<![/\d])1 источник не отметили/g, '1 источник не отметил')
     .replace(/(?<!\/)(\d+) часов/g, (whole, n) => `${n} ${pick(Number(n), 'час', 'часа', 'часов')}`)
     .replace(/(?<!\/)(\d+) минут/g, (whole, n) => `${n} ${pick(Number(n), 'минута', 'минуты', 'минут')}`)
-    .replace(/(?<!\/)(\d+) дней/g, (whole, n) => `${n} ${pick(Number(n), 'день', 'дня', 'дней')}`);
+    .replace(/(?<!\/)(\d+) дней/g, (whole, n) => `${n} ${pick(Number(n), 'день', 'дня', 'дней')}`)
+    .replace(/(?<!\/)(\d+) взвешенных источников/g, (whole, n) => `${n} ${pick(Number(n), 'взвешенный источник', 'взвешенных источника', 'взвешенных источников')}`)
+    .replace(/Нет (\d+) источника/g, (whole, n) => `Нет ${n} ${pick(Number(n), 'источника', 'источников', 'источников')}`)
+    .replace(/Нет записи (\d+) источник/g, (whole, n) => `Нет записи ${n} ${pick(Number(n), 'источника', 'источников', 'источников')}`);
 }
 
 /** Translate one trimmed string; returns null when no rule matches. */
@@ -252,6 +263,7 @@ export function translate(text) {
     else out = scoreDetailTranslate(source, lang) ?? fragmentTranslate(lang, source);
   }
   if (out != null && found.length) out = `${out} · ${found.join(' · ')}`;
+  if (out != null && lang === 'en') out = enPlural(out);
   if (out != null && lang === 'ru') out = ruPlural(out);
   return out;
 }
