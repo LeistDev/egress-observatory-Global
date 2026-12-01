@@ -15,6 +15,4 @@ The scoring engine, data sources and source code are the same as in the original
 
 For the full documentation — features, scoring rules, data sources, privacy, local setup and the browser extension — see the original repository. **The original README and documentation are in Chinese.**
 
-**[Egress — original repository →](https://github.com/BlackSlience-Reaper/egress-observatory#readme)**
-
 </div>

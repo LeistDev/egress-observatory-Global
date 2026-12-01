@@ -15,6 +15,4 @@
 
 完整文档(功能、评分规则、数据来源、隐私、本地运行和浏览器扩展)请见原仓库。**原仓库的 README 和文档为中文。**
 
-**[Egress — 原仓库 →](https://github.com/BlackSlience-Reaper/egress-observatory#readme)**
-
 </div>
