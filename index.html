@@ -18,7 +18,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>IP 纯净度检测 · Egress</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=3.13">
+  <link rel="stylesheet" href="./styles.css?v=3.14">
   <!-- Every module's cache version lives here; modules import each other without ?v=. Bump the entry of each changed file. -->
   <script type="importmap">
   {
@@ -28,10 +28,10 @@
       "./src/blocklists.js": "./src/blocklists.js?v=2",
       "./src/captcha.js": "./src/captcha.js?v=4.3",
       "./src/helper-stores.js": "./src/helper-stores.js?v=2",
-      "./src/i18n.js": "./src/i18n.js?v=16",
+      "./src/i18n.js": "./src/i18n.js?v=19",
       "./src/i18n-en.js": "./src/i18n-en.js?v=5",
       "./src/i18n-ru.js": "./src/i18n-ru.js?v=5",
-      "./src/i18n-frag.js": "./src/i18n-frag.js?v=16",
+      "./src/i18n-frag.js": "./src/i18n-frag.js?v=17",
       "./src/ipinfo-page.js": "./src/ipinfo-page.js?v=3.4",
       "./src/ipsuper.js": "./src/ipsuper.js?v=3.4",
       "./src/mock.js": "./src/mock.js?v=3.1",
@@ -42,7 +42,7 @@
       "./src/page-providers.js": "./src/page-providers.js?v=1",
       "./src/probes.js": "./src/probes.js?v=5",
       "./src/provider-pages.js": "./src/provider-pages.js?v=4.4",
-      "./src/render.js": "./src/render.js?v=4.36",
+      "./src/render.js": "./src/render.js?v=4.37",
       "./src/score.js": "./src/score.js?v=5.2",
       "./src/sources.js": "./src/sources.js?v=3.8",
       "./src/supplements.js": "./src/supplements.js?v=3",
@@ -50,7 +50,7 @@
     }
   }
   </script>
-  <script type="module" src="./src/i18n.js?v=16"></script>
+  <script type="module" src="./src/i18n.js?v=19"></script>
   <script type="module" src="./src/main.js?v=4.46"></script>
   <script type="module" src="./src/shell.js?v=1"></script>
 </head>
@@ -60,7 +60,7 @@
   <header class="topbar">
     <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg><span>Egress</span><em>IP 质量检测</em></a>
     <nav aria-label="页面">
-      <a class="nav-link" href="#breakdown-card">评分明细</a><a class="nav-link" href="https://x.com/BlackSlience" target="_blank" rel="noopener noreferrer" title="广告投放与其他合作">合作 ↗</a><a class="nav-link" href="https://github.com/LeistDev/egress-observatory-Global" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="nav-link" href="#breakdown-card">评分明细</a><a class="nav-link" href="https://github.com/LeistDev/egress-observatory-Global" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <div class="lang-switch" data-lang-switch data-i18n-skip>
         <button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
           <svg xmlns="http://www.w3.org/2000/svg" class="ico-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg>
@@ -76,7 +76,7 @@
       <button id="theme-toggle" type="button" class="theme-toggle" aria-label="切换到深色"><svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6z"/></svg><span class="theme-label">深色</span></button>
       <button id="menu-btn" type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-sheet" aria-label="菜单"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
     </nav>
-    <div id="menu-sheet" class="menu-sheet" hidden><div class="lang-options" role="group" aria-label="Language" data-i18n-skip><button type="button" data-lang="en">English</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ru">Русский</button></div><a href="#breakdown-card">评分明细</a><a href="https://x.com/BlackSlience" target="_blank" rel="noopener noreferrer" title="广告投放与其他合作">合作 ↗</a><a href="https://github.com/LeistDev/egress-observatory-Global" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <div id="menu-sheet" class="menu-sheet" hidden><div class="lang-options" role="group" aria-label="Language" data-i18n-skip><button type="button" data-lang="en">English</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ru">Русский</button></div><a href="#breakdown-card">评分明细</a><a href="https://github.com/LeistDev/egress-observatory-Global" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
   </header>
 
   <main id="main" class="wrap">
@@ -182,7 +182,6 @@
     <footer class="footer">
       <div class="crosscheck"><span class="muted">更多工具交叉验证</span><span id="crosslinks" class="crosslinks"></span></div>
       <p class="muted small">风险明细补充：<a href="https://ipok.io/" target="_blank" rel="noopener noreferrer">IPOK</a> · IP Geolocation by <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">DB-IP</a> (CC BY 4.0) · <a href="https://www.ip2location.io" target="_blank" rel="noopener noreferrer">IP2Location.io</a> · GeoLite2 by <a href="https://www.maxmind.com" target="_blank" rel="noopener noreferrer">MaxMind</a> via RIPEstat · 国旗图片 flagcdn.com</p>
-      <p class="muted small">广告投放与其他合作：<a href="https://x.com/BlackSlience" target="_blank" rel="noopener noreferrer">X @BlackSlience</a></p>
       <p class="muted small"><a href="./privacy.html">扩展隐私政策 / Extension privacy policy</a></p>
       <p class="muted small">分数是基于公开数据的可解释估计，不代表任何网站的真实风控结论。目标 IP 会发送给上表中的数据服务；页面不设账号、没有第三方统计。为估计共享人数，本站只以加盐哈希记录每次检测的查询方，超过 30 天即删除。</p>
     </footer>
