@@ -140,9 +140,101 @@ function fragmentTranslate(langCode, text) {
   return changed ? cleanupFragments(canon(out)) : null;
 }
 
+const TYPE_NAMES = {
+  '运营商宽带': ['carrier broadband', 'широкополосный оператор'],
+  '移动网络': ['mobile network', 'мобильная сеть'],
+  '商业宽带': ['business broadband', 'бизнес-интернет'],
+  '企业宽带': ['business broadband', 'бизнес-интернет'],
+  '教育网': ['education network', 'образовательная сеть'],
+  '政府网': ['government network', 'государственная сеть'],
+  '机房': ['datacenter', 'дата-центр'],
+  'CDN': ['CDN', 'CDN'],
+  '骨干网': ['backbone', 'магистральная сеть'],
+};
+const VOTE_VERBS = {
+  '命中': ['hit', 'совпадение'],
+  '标记机房': ['flagged datacenter', 'отметили дата-центр'],
+  '标记代理': ['flagged proxy', 'отметили прокси'],
+  '标记 VPN': ['flagged VPN', 'отметили VPN'],
+  '标记移动网络': ['flagged mobile network', 'отметили мобильную сеть'],
+  '标记移动': ['flagged mobile', 'отметили мобильный'],
+  '标记家宽': ['flagged home broadband', 'отметили домашний интернет'],
+  '标记商业宽带': ['flagged business broadband', 'отметили бизнес-интернет'],
+  '标记爬虫': ['flagged crawler', 'отметили краулер'],
+  '标记滥用': ['flagged abuse', 'отметили злоупотребления'],
+  '标记中继': ['flagged relay', 'отметили ретранслятор'],
+};
+
+function typeName(value, index) {
+  return TYPE_NAMES[value]?.[index] ?? value;
+}
+
+/**
+ * Score tooltips are assembled from counted votes, certainty and ASN reputation.
+ * Translating the whole live sentence through a phrase table produces broken grammar,
+ * so these patterns are rewritten as whole sentences, keeping the numbers and names.
+ */
+function scoreDetailTranslate(text, langCode) {
+  const index = langCode === 'en' ? 0 : 1;
+  let out = canon(text);
+  const before = out;
+  out = out.replace(/(\d+)\/(\d+) (来源[^:]*):([^·]+?) · (加权占比 (\d+)%|直接确认)/g, (whole, yes, of, verb, sources, share, pct) => {
+    const key = verb.replace(/^来源/, '');
+    const label = VOTE_VERBS[key]?.[index] || key;
+    const shareText = share === '直接确认'
+      ? (index === 0 ? 'directly confirmed' : 'подтверждено напрямую')
+      : (index === 0 ? `weighted share ${pct}%` : `взвешенная доля ${pct}%`);
+    return index === 0
+      ? `${yes}/${of} sources ${label}: ${sources} · ${shareText}`
+      : `${yes}/${of} источников ${label}: ${sources} · ${shareText}`;
+  });
+  out = out.replace(/按 (\d+)% 计:/g, (whole, pct) => (index === 0 ? `counted at ${pct}%: ` : `учтено на ${pct}%: `));
+  out = out.replace(/类型标签确定度 (\d+)%/g, (whole, pct) => (index === 0 ? `type label certainty ${pct}%` : `уверенность метки типа ${pct}%`));
+  out = out.replace(/类型确定度 (\d+)%/g, (whole, pct) => (index === 0 ? `type confidence ${pct}%` : `уверенность типа ${pct}%`));
+  out = out.replace(/([^;:]+?) 信誉(良好|优异)\(滥用密度为全网平均的 ([\d.]+) 倍[、,]([^)]+)\)/g, (whole, asn, kind, ratio, details) => {
+    const detailText = details.split(/[,、]/).map(part => {
+      const value = part.trim();
+      const bot = value.match(/^机器流量 ([\d.]+)%$/);
+      if (bot) return index === 0 ? `bot traffic ${bot[1]}%` : `трафик ботов ${bot[1]}%`;
+      const registered = value.match(/^注册 (\d+) 年$/);
+      if (registered) return index === 0 ? `registered ${registered[1]} years ago` : `зарегистрирован ${registered[1]} лет назад`;
+      return typeName(value, index);
+    }).join(index === 0 ? ', ' : ', ');
+    const label = index === 0
+      ? (kind === '优异' ? 'excellent reputation' : 'has a good reputation')
+      : (kind === '优异' ? 'отличная репутация' : 'хорошая репутация');
+    return index === 0
+      ? `${asn.trim()} ${label} (abuse density ${ratio}× the internet average, ${detailText})`
+      : `у ${asn.trim()} ${label} (плотность злоупотреблений в ${ratio} раза выше среднего, ${detailText})`;
+  });
+  out = out.replace(/,这项可能是误判/g, index === 0 ? ', so this may be a false positive' : ', это может быть ложным срабатыванием');
+  out = out.replace(/IP 类型中机房占 (\d+)%/g, (whole, pct) => (index === 0 ? `datacenter accounts for ${pct}% of the IP type` : `дата-центр составляет ${pct}% типа IP`));
+  out = out.replace(/滥用密度为全网平均的 ([\d.]+) 倍/g, (whole, ratio) => (index === 0 ? `abuse density ${ratio}× the internet average` : `плотность злоупотреблений в ${ratio} раза выше среднего`));
+  out = out.replace(/机器流量 ([\d.]+)%/g, (whole, pct) => (index === 0 ? `bot traffic ${pct}%` : `трафик ботов ${pct}%`));
+  out = out.replace(/注册 (\d+) 年/g, (whole, years) => (index === 0 ? `registered ${years} years ago` : `зарегистрирован ${years} лет назад`));
+  out = out.replace(/直接确认/g, index === 0 ? 'directly confirmed' : 'подтверждено напрямую');
+  for (const [zh, names] of Object.entries(TYPE_NAMES)) out = out.split(zh).join(names[index]);
+  if (out === before) return null;
+  const cleaned = cleanupFragments(out).replace(/;(\S)/g, '; $1').replace(/(\S)\?/g, '$1 ?');
+  return CJK.test(cleaned) ? null : cleaned;
+}
+
+function ruPlural(text) {
+  const pick = (n, one, few, many) => {
+    const mod100 = Math.abs(n) % 100;
+    const mod10 = mod100 % 10;
+    return mod10 === 1 && mod100 !== 11 ? one : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? few : many;
+  };
+  return text
+    .replace(/(?<!\/)(\d+) источников/g, (whole, n) => `${n} ${pick(Number(n), 'источник', 'источника', 'источников')}`)
+    .replace(/(?<!\/)(\d+) баллов/g, (whole, n) => `${n} ${pick(Number(n), 'балл', 'балла', 'баллов')}`)
+    .replace(/(?<![/\d])1 источник не отметили/g, '1 источник не отметил');
+}
+
 /** Translate one trimmed string; returns null when no rule matches. */
 export function translate(text) {
   if (lang === 'zh' || !CJK.test(text)) return null;
+  if (text === '中文') return null;
   const dict = canonDict(lang);
   if (!dict) return null;
   const { clean, found } = stripTimestamps(text);
@@ -154,15 +246,16 @@ export function translate(text) {
   else {
     const plain = canon(source);
     if (Object.hasOwn(dict, plain)) out = format(dict[plain], values);
-    else out = fragmentTranslate(lang, source);
+    else out = scoreDetailTranslate(source, lang) ?? fragmentTranslate(lang, source);
   }
   if (out != null && found.length) out = `${out} · ${found.join(' · ')}`;
+  if (out != null && lang === 'ru') out = ruPlural(out);
   return out;
 }
 
 function translateTextNode(node) {
   const raw = node.nodeValue;
-  if (!raw || !CJK.test(raw)) return;
+  if (!raw || !CJK.test(raw) || skippable(node)) return;
   const lead = raw.match(/^\s*/)[0];
   const trail = raw.match(/\s*$/)[0];
   const core = raw.trim().replace(/\s+/g, ' ');
@@ -178,7 +271,7 @@ function translatableContent(el) {
 }
 
 function translateAttribute(el, name) {
-  if (!(el instanceof Element)) return;
+  if (!(el instanceof Element) || skippable(el)) return;
   if (name === 'content' && !translatableContent(el)) return;
   const value = el.getAttribute(name);
   if (!value || !CJK.test(value)) return;
@@ -187,6 +280,11 @@ function translateAttribute(el, name) {
 }
 
 const ATTRS = ['title', 'aria-label', 'placeholder', 'alt', 'data-tip', 'content'];
+const SKIP_SELECTOR = '[data-i18n-skip]';
+function skippable(node) {
+  const el = node?.nodeType === Node.ELEMENT_NODE ? node : node?.parentElement;
+  return Boolean(el?.closest?.(SKIP_SELECTOR));
+}
 
 function translateTree(root) {
   if (!root) return;
@@ -225,23 +323,60 @@ function startObserver() {
   });
 }
 
-function syncSelectors() {
-  for (const select of document.querySelectorAll('.lang-select')) {
-    if (select.value !== lang) select.value = lang;
+function setLanguage(value) {
+  if (!LANGS.includes(value)) return;
+  try { localStorage.setItem(STORAGE, value); } catch { /* private mode */ }
+  const url = new URL(location.href);
+  url.searchParams.set('lang', value);
+  location.href = url.href;
+}
+
+function closeMenus(except = null) {
+  for (const switcher of document.querySelectorAll('[data-lang-switch]')) {
+    const menu = switcher.querySelector('.lang-menu');
+    const trigger = switcher.querySelector('.lang-trigger');
+    if (!menu || menu === except) continue;
+    menu.hidden = true;
+    trigger?.setAttribute('aria-expanded', 'false');
   }
 }
 
-function bindSelectors() {
-  for (const select of document.querySelectorAll('.lang-select')) {
-    if (select.dataset.bound) continue;
-    select.dataset.bound = '1';
-    select.addEventListener('change', () => {
-      try { localStorage.setItem(STORAGE, select.value); } catch { /* private mode */ }
-      const url = new URL(location.href);
-      url.searchParams.set('lang', select.value);
-      location.href = url.href;
+function syncSwitchers() {
+  for (const current of document.querySelectorAll('.lang-current')) current.textContent = LANG_NAMES[lang];
+  for (const button of document.querySelectorAll('[data-lang]')) {
+    const selected = button.dataset.lang === lang;
+    button.classList.toggle('is-current', selected);
+    if (button.getAttribute('role') === 'option') button.setAttribute('aria-selected', String(selected));
+    else button.setAttribute('aria-pressed', String(selected));
+  }
+}
+
+function bindSwitchers() {
+  for (const switcher of document.querySelectorAll('[data-lang-switch]')) {
+    if (switcher.dataset.bound) continue;
+    switcher.dataset.bound = '1';
+    const trigger = switcher.querySelector('.lang-trigger');
+    const menu = switcher.querySelector('.lang-menu');
+    trigger?.addEventListener('click', event => {
+      event.stopPropagation();
+      const open = menu.hidden;
+      closeMenus(open ? menu : null);
+      menu.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) menu.querySelector('button')?.focus();
+    });
+    menu?.addEventListener('click', event => {
+      const button = event.target.closest('[data-lang]');
+      if (button) setLanguage(button.dataset.lang);
     });
   }
+  for (const button of document.querySelectorAll('.lang-options [data-lang]')) {
+    if (button.dataset.bound) continue;
+    button.dataset.bound = '1';
+    button.addEventListener('click', () => setLanguage(button.dataset.lang));
+  }
+  document.addEventListener('click', () => closeMenus());
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenus(); });
 }
 
 function boot() {
@@ -249,8 +384,8 @@ function boot() {
   translateTree(document.body);
   translateTree(document.head);
   startObserver();
-  bindSelectors();
-  syncSelectors();
+  bindSwitchers();
+  syncSwitchers();
 }
 
 export function t(text) {

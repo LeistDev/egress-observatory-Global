@@ -18,7 +18,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>IP 纯净度检测 · Egress</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=3.11">
+  <link rel="stylesheet" href="./styles.css?v=3.12">
   <!-- Every module's cache version lives here; modules import each other without ?v=. Bump the entry of each changed file. -->
   <script type="importmap">
   {
@@ -28,7 +28,7 @@
       "./src/blocklists.js": "./src/blocklists.js?v=2",
       "./src/captcha.js": "./src/captcha.js?v=4.3",
       "./src/helper-stores.js": "./src/helper-stores.js?v=2",
-      "./src/i18n.js": "./src/i18n.js?v=6",
+      "./src/i18n.js": "./src/i18n.js?v=13",
       "./src/i18n-en.js": "./src/i18n-en.js?v=5",
       "./src/i18n-ru.js": "./src/i18n-ru.js?v=5",
       "./src/i18n-frag.js": "./src/i18n-frag.js?v=12",
@@ -50,7 +50,7 @@
     }
   }
   </script>
-  <script type="module" src="./src/i18n.js?v=6"></script>
+  <script type="module" src="./src/i18n.js?v=13"></script>
   <script type="module" src="./src/main.js?v=4.46"></script>
   <script type="module" src="./src/shell.js?v=1"></script>
 </head>
@@ -61,11 +61,22 @@
     <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg><span>Egress</span><em>IP 质量检测</em></a>
     <nav aria-label="页面">
       <a class="nav-link" href="#breakdown-card">评分明细</a><a class="nav-link" href="https://x.com/BlackSlience" target="_blank" rel="noopener noreferrer" title="广告投放与其他合作">合作 ↗</a><a class="nav-link" href="https://github.com/LeistDev/egress-observatory-Global" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <label class="lang-switch" title="Language"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.8 2 1.8 10 0 12M8 2c-1.8 2-1.8 10 0 12"/></svg><select class="lang-select" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option></select></label>
+      <div class="lang-switch" data-lang-switch data-i18n-skip>
+        <button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+          <svg class="ico-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
+          <span class="lang-current">English</span>
+          <svg class="ico-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+        <ul class="lang-menu" role="listbox" aria-label="Language" hidden>
+          <li><button type="button" role="option" data-lang="en"><span>English</span><svg class="ico-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></button></li>
+          <li><button type="button" role="option" data-lang="zh"><span>中文</span><svg class="ico-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></button></li>
+          <li><button type="button" role="option" data-lang="ru"><span>Русский</span><svg class="ico-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></button></li>
+        </ul>
+      </div>
       <button id="theme-toggle" type="button" class="theme-toggle" aria-label="切换到深色"><svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6z"/></svg><span class="theme-label">深色</span></button>
       <button id="menu-btn" type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-sheet" aria-label="菜单"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
     </nav>
-    <div id="menu-sheet" class="menu-sheet" hidden><label class="lang-switch menu-lang" title="Language"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.8 2 1.8 10 0 12M8 2c-1.8 2-1.8 10 0 12"/></svg><select class="lang-select" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option></select></label><a href="#breakdown-card">评分明细</a><a href="https://x.com/BlackSlience" target="_blank" rel="noopener noreferrer" title="广告投放与其他合作">合作 ↗</a><a href="https://github.com/LeistDev/egress-observatory-Global" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <div id="menu-sheet" class="menu-sheet" hidden><div class="lang-options" role="group" aria-label="Language" data-i18n-skip><button type="button" data-lang="en">English</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ru">Русский</button></div><a href="#breakdown-card">评分明细</a><a href="https://x.com/BlackSlience" target="_blank" rel="noopener noreferrer" title="广告投放与其他合作">合作 ↗</a><a href="https://github.com/LeistDev/egress-observatory-Global" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
   </header>
 
   <main id="main" class="wrap">

@@ -152,15 +152,28 @@ main p a, .footer p a { min-width: 0; padding-inline: 12px; margin-inline: -12px
 .topbar nav a { display: inline-flex; align-items: center; min-height: var(--hit); padding: 0 10px; color: var(--muted); text-decoration: none; border-radius: var(--radius-control); }
 .topbar nav a:hover { color: var(--text); }
 .menu-btn { display: none; }
-/* language switch: a compact native select that keeps the topbar's control look */
-.lang-switch { display: inline-flex; align-items: center; gap: 2px; color: var(--muted); }
-.lang-switch svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.lang-select { appearance: none; -webkit-appearance: none; min-height: 32px; padding: 0 6px; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: var(--radius-control); font: inherit; font-size: 13px; cursor: pointer; }
-.lang-select:hover { color: var(--text); background: var(--raised); }
-.lang-select:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
-.lang-select option { color: var(--text); background: var(--surface); }
-.menu-lang { padding: 0 12px; min-height: var(--hit); }
-@media (max-width: 720px) { .topbar nav .lang-switch:not(.menu-lang) { display: none; } }
+/* language switch: a compact trigger with a styled listbox menu */
+.lang-switch { position: relative; display: inline-flex; }
+.lang-switch svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lang-trigger { display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 32px; padding: 0 10px; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: var(--radius-pill); box-shadow: none; font: inherit; font-size: 13px; cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.lang-trigger:hover { color: var(--text); background: var(--raised); border-color: var(--control); }
+.lang-trigger:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.lang-trigger .ico-globe { width: 16px; height: 16px; flex: none; }
+.lang-trigger .ico-chevron { width: 12px; height: 12px; flex: none; opacity: .65; transition: transform var(--dur) var(--ease); }
+.lang-trigger[aria-expanded="true"] .ico-chevron { transform: rotate(180deg); }
+.lang-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; min-width: 172px; margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--float-shadow); }
+.lang-menu[hidden] { display: none; }
+.lang-menu li { margin: 0; }
+.lang-menu button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-width: 0; min-height: 36px; padding: 0 10px; color: var(--text); background: transparent; border: 0; border-radius: var(--radius-control); box-shadow: none; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.lang-menu button:hover { background: var(--raised); }
+.lang-menu button.is-current { color: var(--accent); }
+.lang-menu .ico-check { width: 14px; height: 14px; opacity: 0; }
+.lang-menu button.is-current .ico-check { opacity: 1; }
+.lang-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px 12px 8px; }
+.lang-options button { min-width: 0; min-height: 36px; padding: 0 8px; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-control); box-shadow: none; font: inherit; font-size: 12px; cursor: pointer; }
+.lang-options button:hover { background: var(--raised); }
+.lang-options button.is-current { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 720px) { .topbar nav .lang-switch { display: none; } }
 .theme-toggle .ico-sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .ico-moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .ico-sun { display: inline; }
