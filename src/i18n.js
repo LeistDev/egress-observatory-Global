@@ -228,7 +228,10 @@ function ruPlural(text) {
   return text
     .replace(/(?<!\/)(\d+) источников/g, (whole, n) => `${n} ${pick(Number(n), 'источник', 'источника', 'источников')}`)
     .replace(/(?<!\/)(\d+) баллов/g, (whole, n) => `${n} ${pick(Number(n), 'балл', 'балла', 'баллов')}`)
-    .replace(/(?<![/\d])1 источник не отметили/g, '1 источник не отметил');
+    .replace(/(?<![/\d])1 источник не отметили/g, '1 источник не отметил')
+    .replace(/(?<!\/)(\d+) часов/g, (whole, n) => `${n} ${pick(Number(n), 'час', 'часа', 'часов')}`)
+    .replace(/(?<!\/)(\d+) минут/g, (whole, n) => `${n} ${pick(Number(n), 'минута', 'минуты', 'минут')}`)
+    .replace(/(?<!\/)(\d+) дней/g, (whole, n) => `${n} ${pick(Number(n), 'день', 'дня', 'дней')}`);
 }
 
 /** Translate one trimmed string; returns null when no rule matches. */
@@ -276,13 +279,8 @@ function translateAttribute(el, name) {
   const value = el.getAttribute(name);
   if (!value || !CJK.test(value)) return;
   if (name === 'data-tip') {
-    let changed = false;
-    const lines = value.split('\n').map(line => {
-      const out = translate(line.trim());
-      if (out != null) changed = true;
-      return out ?? line.trim();
-    });
-    if (changed) el.setAttribute(name, lines.join('\n'));
+    const flat = translate(value.trim().replace(/\s+/g, ' '));
+    if (flat != null) el.setAttribute(name, value.includes('\n') ? flat.replace(/\s\?\s/, '\n? ') : flat);
     return;
   }
   const out = translate(value.trim().replace(/\s+/g, ' '));
