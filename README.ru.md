@@ -8,10 +8,10 @@
 
 Открываете страницу — и сервис проверяет внешний IP, выдавая оценку качества, где видно, за что снят каждый балл.
 
-[![Онлайн](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%BF%E7%94%A8-Egress-2563eb)](https://leistdev.github.io/egress-observatory-Global/)
+[![Онлайн](https://img.shields.io/badge/Online-Egress-2563eb)](https://leistdev.github.io/egress-observatory-Global/)
 [![Stars](https://img.shields.io/github/stars/LeistDev/egress-observatory-Global?style=flat)](https://github.com/LeistDev/egress-observatory-Global/stargazers)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
-[![Afdian](https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-%E8%B5%9E%E5%8A%A9-946ce6)](https://ifdian.net/a/Harukili)
+[![Afdian](https://img.shields.io/badge/Afdian-sponsor-946ce6)](https://ifdian.net/a/Harukili)
 
 **v2.0 · 2026-11-05**
 
