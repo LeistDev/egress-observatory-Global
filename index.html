@@ -18,7 +18,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>IP 纯净度检测 · Egress</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=3.12">
+  <link rel="stylesheet" href="./styles.css?v=3.13">
   <!-- Every module's cache version lives here; modules import each other without ?v=. Bump the entry of each changed file. -->
   <script type="importmap">
   {
@@ -31,7 +31,7 @@
       "./src/i18n.js": "./src/i18n.js?v=16",
       "./src/i18n-en.js": "./src/i18n-en.js?v=5",
       "./src/i18n-ru.js": "./src/i18n-ru.js?v=5",
-      "./src/i18n-frag.js": "./src/i18n-frag.js?v=14",
+      "./src/i18n-frag.js": "./src/i18n-frag.js?v=16",
       "./src/ipinfo-page.js": "./src/ipinfo-page.js?v=3.4",
       "./src/ipsuper.js": "./src/ipsuper.js?v=3.4",
       "./src/mock.js": "./src/mock.js?v=3.1",
@@ -63,14 +63,14 @@
       <a class="nav-link" href="#breakdown-card">评分明细</a><a class="nav-link" href="https://x.com/BlackSlience" target="_blank" rel="noopener noreferrer" title="广告投放与其他合作">合作 ↗</a><a class="nav-link" href="https://github.com/LeistDev/egress-observatory-Global" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <div class="lang-switch" data-lang-switch data-i18n-skip>
         <button type="button" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
-          <svg class="ico-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" class="ico-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg>
           <span class="lang-current">English</span>
-          <svg class="ico-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          <svg class="ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <ul class="lang-menu" role="listbox" aria-label="Language" hidden>
-          <li><button type="button" role="option" data-lang="en"><span>English</span><svg class="ico-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></button></li>
-          <li><button type="button" role="option" data-lang="zh"><span>中文</span><svg class="ico-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></button></li>
-          <li><button type="button" role="option" data-lang="ru"><span>Русский</span><svg class="ico-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></button></li>
+          <li><button type="button" role="option" data-lang="en"><span>English</span><svg class="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg></button></li>
+          <li><button type="button" role="option" data-lang="zh"><span>中文</span><svg class="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg></button></li>
+          <li><button type="button" role="option" data-lang="ru"><span>Русский</span><svg class="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg></button></li>
         </ul>
       </div>
       <button id="theme-toggle" type="button" class="theme-toggle" aria-label="切换到深色"><svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6z"/></svg><span class="theme-label">深色</span></button>
