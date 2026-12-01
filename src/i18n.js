@@ -24,7 +24,7 @@ const FRAGMENTS = { en: FRAG_EN, ru: FRAG_RU };
 // render path. Canonicalise punctuation on both the dictionary keys and the
 // rendered text so one entry covers both spellings.
 const PUNCT = {
-  '：': ':', '，': ',', '。': '.', '；': ';', '！': '!', '？': '?',
+  '：': ':', '，': ',', '、': ',', '。': '.', '；': ';', '！': '!', '？': '?',
   '（': '(', '）': ')', '【': '[', '】': ']', '「': '"', '」': '"',
   '“': '"', '”': '"', '‘': "'", '’': "'", '－': '-', '−': '-', '–': '-', '—': '-',
   '～': '~', '　': ' ',
@@ -99,10 +99,19 @@ function guessLanguage() {
 
 export const lang = guessLanguage();
 
+const fragDictCache = {};
 const fragKeyCache = {};
+function fragmentDict(langCode) {
+  if (!fragDictCache[langCode]) {
+    const out = Object.create(null);
+    for (const [key, value] of Object.entries(FRAGMENTS[langCode] || {})) out[canon(key)] = value;
+    fragDictCache[langCode] = out;
+  }
+  return fragDictCache[langCode];
+}
 function sortedFragments(langCode) {
   if (!fragKeyCache[langCode]) {
-    fragKeyCache[langCode] = Object.keys(FRAGMENTS[langCode] || {}).sort((a, b) => b.length - a.length);
+    fragKeyCache[langCode] = Object.keys(fragmentDict(langCode)).sort((a, b) => b.length - a.length);
   }
   return fragKeyCache[langCode];
 }
@@ -114,20 +123,21 @@ function cleanupFragments(text) {
     .trim();
 }
 function fragmentTranslate(langCode, text) {
-  const dict = FRAGMENTS[langCode];
+  const dict = fragmentDict(langCode);
   const keys = sortedFragments(langCode);
   if (!keys.length) return null;
+  const source = canon(text);
   let out = '';
   let changed = false;
-  for (let i = 0; i < text.length;) {
+  for (let i = 0; i < source.length;) {
     let hit = null;
     for (const key of keys) {
-      if (text.startsWith(key, i)) { hit = key; break; }
+      if (source.startsWith(key, i)) { hit = key; break; }
     }
     if (hit) { out += dict[hit] + ' '; i += hit.length; changed = true; }
-    else out += text[i++];
+    else out += source[i++];
   }
-  return changed ? cleanupFragments(out) : null;
+  return changed ? cleanupFragments(canon(out)) : null;
 }
 
 /** Translate one trimmed string; returns null when no rule matches. */
