@@ -531,7 +531,7 @@ body:not(.has-result) #checks:not(:empty), body:not(.has-result) #uses:not(:empt
 /* pending: a block whose data has not arrived keeps its frame and says so in one line */
 #checks:empty, #uses:empty, #addr:empty, #asn:empty, #breakdown:empty, #types:empty, #geo:empty, #sources:empty { display: grid; }
 #checks:empty::before, #uses:empty::before, #addr:empty::before, #asn:empty::before, #breakdown:empty::before, #types:empty::before, #geo:empty::before, #sources:empty::before {
-  content: "等待检测结果"; grid-column: 1 / -1; display: flex; align-items: center; min-height: 38px; padding: 0 12px;
+  content: var(--pending-label, "Waiting for results"); grid-column: 1 / -1; display: flex; align-items: center; min-height: 38px; padding: 0 12px;
   border: 1px dashed var(--border); border-radius: var(--radius-card); color: var(--muted); font-size: var(--fs-small); }
 .src-top:has(+ #sources:empty) .src-legend { display: none; }
 /* desktop: while the ASN profile loads, its key-value rows show as flat grey bars at their real pitch so the left column keeps its length */

@@ -23,20 +23,35 @@
     (function () {
       var langs = ['zh', 'en', 'ru'];
       var titles = { zh: 'IP 纯净度检测 · Egress', en: 'IP purity check · Egress', ru: 'Проверка чистоты IP · Egress' };
+      var pending = { zh: '等待检测结果', en: 'Waiting for results', ru: 'Ожидание результатов' };
       var requested = null, saved = null;
       try { requested = new URLSearchParams(location.search).get('lang'); } catch (e) {}
       try { saved = localStorage.getItem('egress-lang'); } catch (e) {}
       var lang = langs.indexOf(requested) >= 0 ? requested : (langs.indexOf(saved) >= 0 ? saved : 'en');
       if (langs.indexOf(requested) >= 0) { try { localStorage.setItem('egress-lang', requested); } catch (e) {} }
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      document.documentElement.style.setProperty('--pending-label', JSON.stringify(pending[lang]));
       document.documentElement.classList.add('i18n-loading');
       window.__egressLang = lang;
+      // Preload only the dictionary the active language imports, so the first
+      // paint is not held back by the unused locale file.
+      var assets = {
+        en: ['./src/i18n-en.js?v=6', './src/i18n-frag.js?v=29'],
+        ru: ['./src/i18n-ru.js?v=6', './src/i18n-frag.js?v=29']
+      }[lang] || [];
+      for (var i = 0; i < assets.length; i++) {
+        var pre = document.createElement('link');
+        pre.rel = 'modulepreload';
+        pre.href = assets[i];
+        document.head.appendChild(pre);
+      }
       if (!/[?&]mock=1(?:&|$)/.test(location.search)) document.title = titles[lang];
-      setTimeout(function () { document.documentElement.classList.remove('i18n-loading'); }, 3000);
+      // Safety valve: if the modules never boot, reveal the page anyway.
+      setTimeout(function () { document.documentElement.classList.remove('i18n-loading'); }, 8000);
     })();
   </script>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=3.16">
+  <link rel="stylesheet" href="./styles.css?v=3.17">
   <!-- Every module's cache version lives here; modules import each other without ?v=. Bump the entry of each changed file. -->
   <script type="importmap">
   {
@@ -46,10 +61,10 @@
       "./src/blocklists.js": "./src/blocklists.js?v=2",
       "./src/captcha.js": "./src/captcha.js?v=4.3",
       "./src/helper-stores.js": "./src/helper-stores.js?v=2",
-      "./src/i18n.js": "./src/i18n.js?v=21",
-      "./src/i18n-en.js": "./src/i18n-en.js?v=5",
-      "./src/i18n-ru.js": "./src/i18n-ru.js?v=5",
-      "./src/i18n-frag.js": "./src/i18n-frag.js?v=19",
+      "./src/i18n.js": "./src/i18n.js?v=24",
+      "./src/i18n-en.js": "./src/i18n-en.js?v=6",
+      "./src/i18n-ru.js": "./src/i18n-ru.js?v=6",
+      "./src/i18n-frag.js": "./src/i18n-frag.js?v=29",
       "./src/ipinfo-page.js": "./src/ipinfo-page.js?v=3.4",
       "./src/ipsuper.js": "./src/ipsuper.js?v=3.4",
       "./src/mock.js": "./src/mock.js?v=3.1",
@@ -68,11 +83,8 @@
     }
   }
   </script>
-  <link rel="modulepreload" href="./src/i18n.js?v=21">
-  <link rel="modulepreload" href="./src/i18n-en.js?v=5">
-  <link rel="modulepreload" href="./src/i18n-ru.js?v=5">
-  <link rel="modulepreload" href="./src/i18n-frag.js?v=19">
-  <script type="module" src="./src/i18n.js?v=21"></script>
+  <link rel="modulepreload" href="./src/i18n.js?v=24">
+  <script type="module" src="./src/i18n.js?v=24"></script>
   <script type="module" src="./src/main.js?v=4.46"></script>
   <script type="module" src="./src/shell.js?v=1"></script>
 </head>

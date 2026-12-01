@@ -7,18 +7,17 @@
  * replaced by {0}, {1}, ... placeholders before lookup, so one entry covers every
  * concrete value. Anything not in the dictionary is left untouched.
  */
-import { EN } from './i18n-en.js';
-import { RU } from './i18n-ru.js';
-import { FRAG_EN, FRAG_RU } from './i18n-frag.js';
-
 export const LANGS = ['zh', 'en', 'ru'];
 export const LANG_NAMES = { zh: '中文', en: 'English', ru: 'Русский' };
+// Text drawn by CSS pseudo-elements cannot be translated as DOM text, so it is
+// supplied through a custom property that the head gate and boot() update.
+const PENDING_LABEL = { en: 'Waiting for results', ru: 'Ожидание результатов', zh: '等待检测结果' };
 const STORAGE = 'egress-lang';
 const CJK = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
-const DICTS = { en: EN, ru: RU };
+const DICTS = { en: null, ru: null };
 // Fragment fallback for the rare sentence that is assembled from several static
 // pieces at runtime. Filled only where scenario coverage leaves a gap.
-const FRAGMENTS = { en: FRAG_EN, ru: FRAG_RU };
+const FRAGMENTS = { en: null, ru: null };
 
 // The same sentence can use ASCII or fullwidth punctuation depending on the
 // render path. Canonicalise punctuation on both the dictionary keys and the
@@ -96,6 +95,17 @@ function guessLanguage() {
 }
 
 export const lang = guessLanguage();
+
+// Download only the dictionary for the active language. The locale files are
+// ~180–250 KB each, and the first paint waits for this module, so loading the
+// unused one would only delay translation. Chinese is the source language and
+// needs no dictionary at all.
+if (lang === 'en' || lang === 'ru') {
+  const dictModule = await import(lang === 'en' ? './i18n-en.js' : './i18n-ru.js');
+  DICTS[lang] = lang === 'en' ? dictModule.EN : dictModule.RU;
+  const fragModule = await import('./i18n-frag.js');
+  FRAGMENTS[lang] = lang === 'en' ? fragModule.FRAG_EN : fragModule.FRAG_RU;
+}
 
 const fragDictCache = {};
 const fragKeyCache = {};
@@ -404,6 +414,7 @@ function bindSwitchers() {
 
 function boot() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  document.documentElement.style.setProperty('--pending-label', JSON.stringify(PENDING_LABEL[lang] || PENDING_LABEL.en));
   translateTree(document.body);
   translateTree(document.head);
   startObserver();
